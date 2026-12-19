@@ -6,6 +6,9 @@ jest.mock("@prisma/client", () => ({
 
 const prismaClientMock = jest.requireMock("@prisma/client").PrismaClient as jest.Mock;
 const globalPrisma = globalThis as typeof globalThis & { prisma?: unknown };
+const setNodeEnv = (value: string) => {
+  Reflect.set(process.env, "NODE_ENV", value);
+};
 
 describe("Prisma client singleton", () => {
   const originalNodeEnv = process.env.NODE_ENV;
@@ -16,12 +19,12 @@ describe("Prisma client singleton", () => {
   });
 
   afterEach(() => {
-    process.env.NODE_ENV = originalNodeEnv;
+    setNodeEnv(originalNodeEnv);
     delete globalPrisma.prisma;
   });
 
   it("creates and caches one client in development with warning logs", () => {
-    process.env.NODE_ENV = "development";
+    setNodeEnv("development");
     let exported: { prisma: { options: unknown } } | undefined;
     jest.isolateModules(() => {
       exported = require("@/lib/prisma") as typeof exported;
@@ -32,7 +35,7 @@ describe("Prisma client singleton", () => {
   });
 
   it("reuses an existing global client during hot reload", () => {
-    process.env.NODE_ENV = "development";
+    setNodeEnv("development");
     const cached = { cached: true };
     globalPrisma.prisma = cached;
     let exported: { prisma: unknown } | undefined;
@@ -45,7 +48,7 @@ describe("Prisma client singleton", () => {
   });
 
   it("uses error-only logs and does not add a production global cache", () => {
-    process.env.NODE_ENV = "production";
+    setNodeEnv("production");
     jest.isolateModules(() => {
       require("@/lib/prisma");
     });

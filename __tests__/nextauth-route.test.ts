@@ -15,7 +15,8 @@ describe("NextAuth route exports", () => {
     expect(runtime).toBe("nodejs");
     expect(GET).toBe(handlers.GET);
     expect(POST).toBe(handlers.POST);
-    expect(await GET()).toBeInstanceOf(Response);
-    expect(await POST()).toBeInstanceOf(Response);
+    const request = new Request("http://localhost/api/auth/session") as never;
+    expect(await GET(request)).toBeInstanceOf(Response);
+    expect(await POST(request)).toBeInstanceOf(Response);
   });
 });

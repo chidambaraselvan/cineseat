@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { listBookingsForUser } from "@/lib/bookings";
 
 interface BookingSeat {
-  row: number;
+  row: string;
   number: number;
 }
 

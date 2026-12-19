@@ -33,7 +33,7 @@ describe("POST /api/reelbot", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     (convertToCoreMessages as jest.Mock).mockImplementation((messages) => messages);
-    (groq as jest.Mock).mockReturnValue("mock-model");
+    (groq as unknown as jest.Mock).mockReturnValue("mock-model");
     offlineMock.mockImplementation((text) => new Response(text));
     process.env.GROQ_API_KEY = "test-key";
     jest.spyOn(console, "error").mockImplementation(() => undefined);

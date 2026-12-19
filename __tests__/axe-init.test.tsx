@@ -7,6 +7,9 @@ jest.mock("@axe-core/react", () => ({
 }));
 
 const axeMock = jest.requireMock("@axe-core/react").default as jest.Mock;
+const setNodeEnv = (value: string) => {
+  Reflect.set(process.env, "NODE_ENV", value);
+};
 
 describe("AxeInit", () => {
   const originalNodeEnv = process.env.NODE_ENV;
@@ -18,19 +21,19 @@ describe("AxeInit", () => {
   });
 
   afterEach(() => {
-    process.env.NODE_ENV = originalNodeEnv;
+    setNodeEnv(originalNodeEnv);
     jest.restoreAllMocks();
   });
 
   it("does not load the checker outside development", () => {
-    process.env.NODE_ENV = "production";
+    setNodeEnv("production");
     const { container } = render(<AxeInit />);
     expect(container).toBeEmptyDOMElement();
     expect(axeMock).not.toHaveBeenCalled();
   });
 
   it("starts axe in development", async () => {
-    process.env.NODE_ENV = "development";
+    setNodeEnv("development");
     render(<AxeInit />);
 
     await waitFor(() => expect(axeMock).toHaveBeenCalledWith(expect.anything(), expect.anything(), 1000));
@@ -38,7 +41,7 @@ describe("AxeInit", () => {
   });
 
   it("contains development checker failures without crashing the component", async () => {
-    process.env.NODE_ENV = "development";
+    setNodeEnv("development");
     axeMock.mockImplementation(() => {
       throw new Error("axe init failed");
     });

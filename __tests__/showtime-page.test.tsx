@@ -21,7 +21,7 @@ jest.mock("@/components/seat-map", () => ({
 
 const authMock = auth as jest.Mock;
 const findUniqueMock = prisma.showtime.findUnique as jest.Mock;
-const notFoundMock = notFound as jest.Mock;
+const notFoundMock = notFound as unknown as jest.Mock;
 
 describe("showtime page", () => {
   beforeEach(() => {

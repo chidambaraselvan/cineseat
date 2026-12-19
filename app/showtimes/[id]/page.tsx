@@ -28,7 +28,12 @@ export default async function ShowtimePage({
 
   const session = await auth();
 
-  const seats: SeatData[] = showtime.seats.map((seat: SeatData) => ({
+  const seats: SeatData[] = showtime.seats.map((seat: {
+    id: string;
+    row: string;
+    number: number;
+    status: string;
+  }) => ({
     id: seat.id,
     row: seat.row,
     number: seat.number,
