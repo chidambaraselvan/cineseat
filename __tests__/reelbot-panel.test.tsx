@@ -52,6 +52,12 @@ describe("ReelBotPanel", () => {
     expect(screen.getByRole("log")).toHaveAttribute("aria-live", "polite");
   });
 
+  it("gives the chat input an accessible name", () => {
+    setChat([]);
+    render(<ReelBotPanel />);
+    expect(screen.getByRole("textbox", { name: "Ask ReelBot a question" })).toBeInTheDocument();
+  });
+
   it("books the confirmed seat and sends the successful result back to Reelbot", async () => {
     const result = { ok: true, message: "Booked row E, seat 5. Enjoy the film." };
     const addToolResult = setChat([{
